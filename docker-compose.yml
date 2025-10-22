@@ -1,0 +1,93 @@
+version: "3.9"
+
+services:
+  # MongoDB Database
+  mongo:
+    image: mongo:6
+    container_name: sarkaar-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./infra/mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=sarkaar-saathi
+    networks:
+      - sarkaar-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/sarkaar-saathi --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infra/Dockerfiles/backend.Dockerfile
+    container_name: sarkaar-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./ingestion/sample_data:/data
+      - ./infra/faiss_data:/app/faiss_data
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/sarkaar-saathi
+      - OLLAMA_HOST=http://ollama:11434
+    networks:
+      - sarkaar-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infra/Dockerfiles/frontend.Dockerfile
+    container_name: sarkaar-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    networks:
+      - sarkaar-network
+
+  # Ollama LLM (Optional - activate with --profile llm)
+  ollama:
+    build:
+      context: ./infra/Dockerfiles/
+      dockerfile: ollama.Dockerfile
+    container_name: sarkaar-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./infra/ollama:/root/.ollama
+    networks:
+      - sarkaar-network
+    profiles:
+      - llm
+
+networks:
+  sarkaar-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  faiss_data:
+  ollama_data:

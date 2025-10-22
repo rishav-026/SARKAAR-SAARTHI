@@ -1,0 +1,140 @@
+# ingestion/sample_data/generate_test_pdf.py
+"""
+Generate a test PDF for scheme ingestion
+Run: python generate_test_pdf.py
+"""
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from pathlib import Path
+
+def create_test_scheme_pdf():
+    """Create a test PDF for PM Ujjwala Yojana"""
+    
+    output_path = Path(__file__).parent / "test_scheme.pdf"
+    
+    # Create PDF
+    doc = SimpleDocTemplate(str(output_path), pagesize=A4)
+    story = []
+    styles = getSampleStyleSheet()
+    
+    # Title
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        textColor='blue',
+        spaceAfter=30,
+        alignment=TA_CENTER
+    )
+    
+    title = Paragraph("Pradhan Mantri Ujjwala Yojana (PMUY)", title_style)
+    story.append(title)
+    story.append(Spacer(1, 0.2 * inch))
+    
+    # Content sections
+    sections = [
+        ("Scheme Overview", 
+         "The Pradhan Mantri Ujjwala Yojana (PMUY) was launched on 1st May 2016 to provide LPG connections to women from Below Poverty Line (BPL) households. The scheme aims to reduce health hazards associated with cooking based on fossil fuel and to empower women."),
+        
+        ("Objectives",
+         "1. To provide deposit-free LPG connections to women from BPL households\n"
+         "2. To reduce health hazards by replacing unclean cooking fuel\n"
+         "3. To reduce indoor air pollution\n"
+         "4. To reduce the drudgery of cooking and the time spent on it\n"
+         "5. To empower women and protect their health"),
+        
+        ("Eligibility Criteria",
+         "1. The applicant should be a woman above 18 years of age\n"
+         "2. The applicant should belong to a Below Poverty Line (BPL) household\n"
+         "3. The applicant should not already have an LPG connection in her household\n"
+         "4. The applicant's name should appear in the SECC-2011 data\n"
+         "5. Priority is given to SC/ST, PMAY, AAY, Most Backward Classes, Tea & Ex-Tea Garden Tribes, Forest dwellers, and Islands"),
+        
+        ("Benefits",
+         "1. Free LPG connection (deposit-free)\n"
+         "2. Financial assistance of ₹1,600 per connection\n"
+         "3. EMI facility for purchasing stove and refill\n"
+         "4. First refill and hotplate free of cost under PMUY 2.0\n"
+         "5. Option to avail loan for refill and stove"),
+        
+        ("Required Documents",
+         "1. Aadhaar Card of the applicant\n"
+         "2. BPL Ration Card or SECC-2011 list\n"
+         "3. Bank Account Details\n"
+         "4. Address Proof (Aadhaar/Voter ID)\n"
+         "5. Passport size photograph\n"
+         "6. Declaration form (self-declaration that household doesn't have LPG connection)"),
+        
+        ("How to Apply",
+         "Step 1: Visit the official website www.pmujjwalayojana.com or nearest LPG distributor\n"
+         "Step 2: Download and fill the PMUY application form\n"
+         "Step 3: Attach required documents (Aadhaar, BPL card, Bank details, Photo)\n"
+         "Step 4: Submit the form to your nearest LPG distributor\n"
+         "Step 5: Verification will be done by the distributor\n"
+         "Step 6: LPG connection will be provided after successful verification\n"
+         "Step 7: First refill can be availed with EMI facility"),
+        
+        ("Important Information",
+         "Ministry: Ministry of Petroleum and Natural Gas\n"
+         "Implementing Agency: Oil Marketing Companies (OMCs)\n"
+         "Launch Date: 1st May 2016\n"
+         "Target: 8 crore BPL households\n"
+         "Budget Allocation: ₹12,800 crore\n"
+         "Helpline: 1906 (toll-free)\n"
+         "Official Website: www.pmujjwalayojana.com"),
+        
+        ("PMUY 2.0 (Ujjwala 2.0)",
+         "Launched in August 2021, PMUY 2.0 adds new features:\n"
+         "1. Enrollment based on Aadhaar only (no other documents needed)\n"
+         "2. Migrant families can use Address proof from current location\n"
+         "3. First refill and hotplate provided free\n"
+         "4. Deposit-free LPG connection\n"
+         "5. Additional 1 crore connections target"),
+        
+        ("Contact Information",
+         "For queries and complaints:\n"
+         "Toll-Free Number: 1906\n"
+         "Website: www.pmujjwalayojana.com\n"
+         "Email: ujjwala-mot@gov.in\n"
+         "You can also contact your nearest LPG distributor\n"
+         "District offices of Oil Marketing Companies can provide assistance"),
+    ]
+    
+    # Add sections to PDF
+    for heading, content in sections:
+        # Section heading
+        heading_style = ParagraphStyle(
+            'CustomHeading',
+            parent=styles['Heading2'],
+            fontSize=16,
+            textColor='darkblue',
+            spaceAfter=12,
+            spaceBefore=12
+        )
+        story.append(Paragraph(heading, heading_style))
+        
+        # Section content
+        content_style = ParagraphStyle(
+            'CustomBody',
+            parent=styles['BodyText'],
+            fontSize=11,
+            alignment=TA_JUSTIFY,
+            spaceAfter=12
+        )
+        story.append(Paragraph(content.replace('\n', '<br/>'), content_style))
+        story.append(Spacer(1, 0.1 * inch))
+    
+    # Build PDF
+    doc.build(story)
+    print(f"✅ Test PDF created: {output_path}")
+
+if __name__ == "__main__":
+    try:
+        from reportlab.lib.pagesizes import A4
+        create_test_scheme_pdf()
+    except ImportError:
+        print("ERROR: reportlab not installed")
+        print("Install with: pip install reportlab")

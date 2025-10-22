@@ -1,0 +1,96 @@
+[
+  {
+    "id": "pm-kisan",
+    "title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+    "description": "The PM-KISAN scheme provides income support to all landholding farmers' families across the country, with an aim to supplement their financial needs for procuring various inputs related to agriculture and allied activities as well as domestic needs.",
+    "eligibility": "All landholding farmers' families which have cultivable land are eligible. However, certain categories are excluded such as institutional landholders, income tax payers, and government employees.",
+    "benefits": "Financial benefit of ₹6,000 per year in three equal installments of ₹2,000 each every four months directly into the bank accounts of eligible farmers.",
+    "how_to_apply": "Farmers can register through the official PM-KISAN portal (pmkisan.gov.in) or visit their nearest Common Service Centre (CSC). Registration can also be done through designated State Government officials.",
+    "required_documents": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Land Ownership Documents",
+      "Mobile Number"
+    ],
+    "source_url": "https://pmkisan.gov.in",
+    "category": "Agriculture",
+    "state": "All India",
+    "ministry": "Ministry of Agriculture and Farmers Welfare"
+  },
+  {
+    "id": "ayushman-bharat",
+    "title": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+    "description": "Ayushman Bharat is the world's largest health insurance scheme providing health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalization to over 10.74 crore poor and vulnerable families.",
+    "eligibility": "Families identified as per Socio Economic Caste Census (SECC) 2011 deprivation criteria are eligible. No age limit applies and the scheme covers pre-existing conditions from day one.",
+    "benefits": "Health coverage of ₹5 lakh per family per year for hospitalization. Cashless treatment at any empanelled public or private hospital across India. Coverage includes pre and post-hospitalization expenses.",
+    "how_to_apply": "Check eligibility on the official website (pmjay.gov.in) by entering your mobile number or Ration Card number. Visit nearest Ayushman Mitra Help Desk at empanelled hospitals for enrollment.",
+    "required_documents": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Mobile Number",
+      "Address Proof"
+    ],
+    "source_url": "https://pmjay.gov.in",
+    "category": "Health",
+    "state": "All India",
+    "ministry": "Ministry of Health and Family Welfare"
+  },
+  {
+    "id": "pmay-urban",
+    "title": "Pradhan Mantri Awas Yojana - Urban (PMAY-U)",
+    "description": "PMAY-Urban aims to provide affordable housing to urban poor by 2022. It provides central assistance to implementing agencies through States and UTs to construct houses for eligible beneficiaries.",
+    "eligibility": "Economically Weaker Section (EWS), Low Income Group (LIG), and Middle Income Group (MIG) categories are eligible. The beneficiary family should not own a pucca house in any part of India.",
+    "benefits": "Credit Linked Subsidy of up to ₹2.67 lakh on home loans. Direct financial assistance for house construction. Affordable rental housing complexes for urban migrants and poor.",
+    "how_to_apply": "Apply online through the PMAY-Urban portal (pmaymis.gov.in) or submit application to ULB/SUDA office. For credit linked subsidy, apply through primary lending institutions.",
+    "required_documents": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "Bank Account Details",
+      "Property Documents",
+      "Identity Proof",
+      "Address Proof"
+    ],
+    "source_url": "https://pmaymis.gov.in",
+    "category": "Housing",
+    "state": "All India",
+    "ministry": "Ministry of Housing and Urban Affairs"
+  },
+  {
+    "id": "sukanya-samriddhi",
+    "title": "Sukanya Samriddhi Yojana (SSY)",
+    "description": "Sukanya Samriddhi Yojana is a savings scheme for the girl child launched as part of the Beti Bachao Beti Padhao campaign. It offers attractive interest rates and tax benefits.",
+    "eligibility": "Account can be opened in the name of a girl child from birth till the age of 10 years. Only two accounts per family are allowed (three in case of twins or triplets).",
+    "benefits": "Attractive interest rate (currently 8.0% per annum). Tax benefits under Section 80C of Income Tax Act. Maturity after 21 years from opening or marriage of girl child after 18 years.",
+    "how_to_apply": "Visit any authorized bank or post office with required documents. Fill the account opening form and deposit minimum ₹250 to open the account.",
+    "required_documents": [
+      "Birth Certificate of Girl Child",
+      "Identity Proof of Guardian",
+      "Address Proof of Guardian",
+      "Photographs"
+    ],
+    "source_url": "https://www.nsiindia.gov.in",
+    "category": "Social Welfare",
+    "state": "All India",
+    "ministry": "Ministry of Finance"
+  },
+  {
+    "id": "mudra-yojana",
+    "title": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "description": "PMMY provides loans up to ₹10 lakh to non-corporate, non-farm small/micro enterprises. Loans are given by Commercial Banks, RRBs, Small Finance Banks, MFIs and NBFCs.",
+    "eligibility": "Any Indian citizen who has a business plan for non-farm sector income generating activity. The loan amount should not exceed ₹10 lakh.",
+    "benefits": "Collateral-free loans categorized as Shishu (up to ₹50,000), Kishor (₹50,001 to ₹5 lakh), and Tarun (₹5,00,001 to ₹10 lakh). No processing fees charged.",
+    "how_to_apply": "Approach any branch of a lending institution or apply online through the MUDRA portal. Submit business plan and required documents.",
+    "required_documents": [
+      "Identity Proof",
+      "Address Proof",
+      "Business Plan",
+      "Quotation of machinery/equipment",
+      "Bank Statement",
+      "Passport Size Photos"
+    ],
+    "source_url": "https://www.mudra.org.in",
+    "category": "Employment",
+    "state": "All India",
+    "ministry": "Ministry of Finance"
+  }
+]
